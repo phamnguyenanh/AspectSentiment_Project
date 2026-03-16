@@ -1,0 +1,62 @@
+﻿project:
+  project_name: "vietnamese_absa_phobert_multitask"
+  random_seed: 42
+  mode: "local"
+
+dataset:
+  raw_data_path: "data/raw/vsa_food_rv_train.csv"
+  processed_data_path: "data/processed/clean_reviews.csv"
+  annotated_data_path: "data/annotated/absa_labels.jsonl"
+  train_test_split_ratio: 0.8
+
+annotation:
+  model_priority:
+    - "openai/gpt-oss-120b"
+    - "meta-llama/llama-4-scout-17b-16e-instruct"
+    - "qwen/qwen3-32b"
+    - "moonshotai/kimi-k2-instruct-0905"
+    - "moonshotai/kimi-k2-instruct"
+    - "llama-3.3-70b-versatile"
+  model_settings:
+    "openai/gpt-oss-120b":
+      batch_size: 2
+      sleep_time: 5.0
+    "moonshotai/kimi-k2-instruct-0905":
+      batch_size: 5
+      sleep_time: 4.0
+    "moonshotai/kimi-k2-instruct":
+      batch_size: 5
+      sleep_time: 4.0
+    "llama-3.3-70b-versatile":
+      batch_size: 5
+      sleep_time: 4.0
+    "meta-llama/llama-4-scout-17b-16e-instruct":
+      batch_size: 12
+      sleep_time: 4.0
+    "qwen/qwen3-32b":
+      batch_size: 3
+      sleep_time: 6.0
+  max_batch_size: 10
+  chunk_size: 256
+  chunk_overlap: 30
+  max_retries: 3
+  max_output_tokens: 600
+  rate_limit_cooldown_sec: 60
+
+model:
+  backbone_model: "vinai/phobert-base"
+  max_length: 256
+
+training:
+  epochs: 5
+  batch_size: 16
+  learning_rate: 2e-5
+  optimizer: "AdamW"
+  warmup_ratio: 0.1
+  aspect_loss_weight: 0.5
+  sentiment_loss_weight: 1.0
+
+absa:
+  aspects: ["food", "price", "service", "ambience", "overall"]
+  sentiment_labels: ["pos", "neu", "neg", "none"]
+  sentiment_classes: ["pos", "neu", "neg"]
